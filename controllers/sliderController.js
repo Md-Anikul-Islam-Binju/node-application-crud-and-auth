@@ -20,6 +20,7 @@ exports.index = async (req, res) => {
 
 // Store
 exports.store = async (req, res) => {
+    console.log(req);
     try {
         let imageName = null;
 
@@ -34,9 +35,9 @@ exports.store = async (req, res) => {
             title: req.body.title,
             details: req.body.details,
             image: imageName,
-            status: req.body.status ? 1 : 0
+            status: req.body.status === '1'
         });
-
+        req.flash('success', 'Slider added successfully!');
         res.redirect('/dashboard/slider');
     } catch (err) {
         console.log(err);
@@ -65,9 +66,9 @@ exports.update = async (req, res) => {
             title: req.body.title,
             details: req.body.details,
             image: imageName,
-            status: req.body.status ? 1 : 0
+            status: req.body.status === '1'
         });
-
+        req.flash('success', 'Slider updated successfully!');
         res.redirect('/dashboard/slider');
     } catch (err) {
         console.log(err);
@@ -80,5 +81,6 @@ exports.destroy = async (req, res) => {
     const slider = await Slider.findByPk(req.params.id);
     if (slider?.image) deleteImage(slider.image);
     await slider.destroy();
+     req.flash('success', 'Slider delete successfully!');
     res.redirect('/dashboard/slider');
 };

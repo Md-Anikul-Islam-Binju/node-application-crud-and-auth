@@ -1,4 +1,5 @@
 const express = require('express');
+const flash = require('connect-flash');
 const session = require('express-session');
 const path = require('path');
 const fileUpload = require('express-fileupload');
@@ -27,6 +28,15 @@ app.use(session({
     resave: false,
     saveUninitialized: false
 }));
+
+app.use(flash());
+
+// make flash available in all views
+app.use((req, res, next) => {
+    res.locals.success = req.flash('success');
+    res.locals.error = req.flash('error');
+    next();
+});
 
 // Routes
 app.use('/', require('./routes/home'));

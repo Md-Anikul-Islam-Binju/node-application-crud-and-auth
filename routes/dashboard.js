@@ -18,4 +18,5 @@ router.post('/slider/store', isAuth, sliderController.store);
 router.post('/slider/update/:id', isAuth, sliderController.update);
 router.get('/slider/delete/:id', isAuth, sliderController.destroy);
 
+
 module.exports = router;

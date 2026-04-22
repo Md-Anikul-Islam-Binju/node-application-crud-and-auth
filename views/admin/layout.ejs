@@ -19,6 +19,7 @@
     <script src="/backend/js/config.js"></script>
     <link rel="stylesheet" href="/backend/css/app.min.css">
     <link rel="stylesheet" href="/backend/css/icons.min.css">
+    
 </head>
 
 <body>
@@ -87,17 +88,12 @@
                     </a>
                 </li>
 
-
-
              <li class="side-nav-item">
                 <a href="/dashboard/slider" class="side-nav-link">
                     <i class="ri-folder-2-line"></i><span> Slider </span>
                 </a>
              </li>
             </ul>
-
-
-
 
             <div class="clearfix"></div>
         </div>
@@ -120,12 +116,28 @@
         </footer>
     </div>
 </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<% if (success && success.length > 0) { %>
+<script>
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: "<%= success[0] %>",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+    });
+</script>
+<% } %>
+
+
 <script src="/backend/js/vendor.min.js"></script>
 <!--  Select2 Plugin Js -->
 <script src="/backend/vendor/select2/js/select2.min.js"></script>
-<script src="/backend/vendor/daterangepicker/moment.min.js"></script>
-<script src="/backend/vendor/daterangepicker/daterangepicker.js"></script>
-<script src="/backend/vendor/apexcharts/apexcharts.min.js"></script>
 <script src="/backend/vendor/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.min.js"></script>
 <script src="/backend/vendor/admin-resources/jquery.vectormap/maps/jquery-jvectormap-world-mill-en.js"></script>
 <!-- Datatables js -->
